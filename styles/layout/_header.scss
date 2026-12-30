@@ -1,24 +1,21 @@
 @use "../base/variables";
+@use "../utils/mixins";
+
 .navbar {
   background-color: variables.$secondary-color;
   padding: variables.$padding-regular;
   position: relative;
   .container {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
+    @include mixins.flexbox($justify: space-around);
   }
   .navbar-brand img {
     max-width: 9.375rem;
   }
   .navbar-menu {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    @include mixins.flexbox($justify: space-beetween);
+
     .navbar-nav {
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      @include mixins.flexbox();
       gap: 1.5rem;
       .nav-item {
         font-size: 1.25rem;
@@ -98,10 +95,7 @@
     margin-bottom: 2rem;
   }
   .sidebar-nav {
-    display: flex;
-    justify-content: start;
-    align-items: center;
-    flex-direction: column;
+    @include mixins.flexbox($justify: start, $direction: column);
     gap: 1.5rem;
     .nav-item {
       list-style: none;
@@ -130,8 +124,7 @@ body.sidebar-open .navbar-brand img {
     border-radius: 25px;
     cursor: pointer;
     transition: background-color variables.$transition-duration ease-in-out;
-    display: flex;
-    align-items: center;
+    @include mixins.flexbox();
     border: 1px solid variables.$dark-accent-color;
     padding: 0.1875rem;
     .slider {

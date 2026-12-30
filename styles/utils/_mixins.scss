@@ -1,0 +1,22 @@
+@mixin flexbox($justify: center, $align: center, $direction: row) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  flex-direction: $direction;
+}
+
+@mixin respond-to($breakpoint) {
+  @if ($breakpoint == small) {
+    @media screen and (max-width: 37.5rem) {
+      @content;
+    }
+  } @else if ($breakpoint == medium) {
+    @media screen and (max-width: 56.25rem) {
+      @content;
+    }
+  } @else if ($breakpoint == large) {
+    @media screen and (max-width: 75rem) {
+      @content;
+    }
+  }
+}
